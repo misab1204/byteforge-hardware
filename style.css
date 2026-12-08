@@ -1,0 +1,1671 @@
+/* ==========================================================================
+   ByteForge Hardware - Shared Stylesheet (style.css)
+   Pure CSS3 only: No frameworks, no CSS variables, no Grid, no calc().
+   Theme: Forge Carbon & Molten Copper
+   Palette:
+     - Obsidian Carbon BG   : #0c0c0e
+     - Brushed Gunmetal     : #16161a
+     - Elevated Surface     : #1e1e24
+     - Subtle Border        : #2a2a33
+     - Molten Copper Accent : #f97316
+     - Forged Orange Hover  : #ea580c
+     - Light Copper Tint    : #fb923c
+     - Titanium White Text  : #f5f5f4
+     - Warm Stone Muted     : #a8a29e
+   ========================================================================== */
+
+/* Local self-hosted fonts (downloaded from Google Fonts) */
+@font-face {
+  font-family: "Exo 2";
+  src: url("fonts/Exo2.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("fonts/AzeretMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("fonts/Orbitron.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Universal selector (*) applies box-sizing: border-box to all elements so
+   padding and borders stay inside the declared width and height. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #f5f5f4;
+  background-color: #0c0c0e;
+  /* Top padding prevents page content from hiding behind the fixed header. */
+  padding-top: 74px;
+}
+
+/* Grouped heading selector for bold editorial hardware typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  color: #f5f5f4;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 3.1rem;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 2.1rem;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+p {
+  color: #a8a29e;
+  margin-bottom: 12px;
+}
+
+/* Link pseudo-class progression: :link -> :visited -> :hover -> :active */
+a:link,
+a:visited {
+  color: #fb923c;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #f5f5f4;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #ea580c;
+}
+
+/* Reusable centered page container */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ==========================================================================
+   Fixed Top Header & Minimal Editorial Flexbox Navigation
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(12, 12, 14, 0.94);
+  border-bottom: 1px solid #2a2a33;
+  padding: 14px 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-logo,
+.brand-logo:link,
+.brand-logo:visited {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f5f5f4;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #2a2a33;
+  object-fit: cover;
+}
+
+.brand-logo:hover,
+.brand-logo:active {
+  color: #fb923c;
+  text-decoration: none;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-top {
+  font-family: "Orbitron", "Exo 2", sans-serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f5f5f4;
+  line-height: 1;
+}
+
+.brand-accent {
+  color: #f97316;
+  margin-left: -0.07em;
+}
+
+.brand-sub {
+  font-family: "Orbitron", "Exo 2", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.54em;
+  color: #a8a29e;
+  margin-top: 4px;
+  padding-left: 0.08em;
+  line-height: 1;
+}
+
+.brand-logo:hover .brand-top {
+  color: #ffffff;
+}
+
+.brand-logo:hover .brand-accent {
+  color: #fb923c;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link:link,
+.nav-link:visited {
+  display: inline-block;
+  color: #a8a29e;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:active {
+  color: #f5f5f4;
+  border-bottom-color: #f97316;
+  text-decoration: none;
+}
+
+.nav-link.active:link,
+.nav-link.active:visited,
+.nav-link.active:hover,
+.nav-link.active:active {
+  color: #f5f5f4;
+  border-bottom-color: #f97316;
+  text-decoration: none;
+}
+
+/* Pill-shaped Cart button on the right side of the navigation bar */
+.nav-cart-pill:link,
+.nav-cart-pill:visited {
+  background-color: #f97316;
+  color: #0c0c0e;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border-bottom: none;
+  margin-left: 6px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-cart-pill:hover,
+.nav-cart-pill:active,
+.nav-cart-pill.active:link,
+.nav-cart-pill.active:visited,
+.nav-cart-pill.active:hover {
+  background-color: #ea580c;
+  color: #ffffff;
+  border-bottom: none;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+}
+
+/* ==========================================================================
+   Promotional Offer Strip & Keyframe Animation
+   ========================================================================== */
+.promo-strip {
+  background-color: #16161a;
+  border-bottom: 1px solid #2a2a33;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.promo-badge {
+  display: inline-block;
+  background-color: #f97316;
+  color: #0c0c0e;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-right: 10px;
+  animation: promoPulse 2.5s infinite;
+}
+
+.promo-text {
+  color: #f5f5f4;
+  font-size: 0.92rem;
+}
+
+@keyframes promoPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Hero Section + 3-Row Opposite-Direction Product Marquee (index.html)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #0c0c0e;
+  border-bottom: 1px solid #2a2a33;
+  padding: 72px 0;
+  text-align: center;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  flex: 1;
+  min-height: 0;
+}
+
+.marquee-group {
+  display: flex;
+  height: 100%;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.marquee-img {
+  width: 220px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #2a2a33;
+  background-color: #16161a;
+  flex-shrink: 0;
+}
+
+.marquee-track-left {
+  animation: marqueeLeft 28s linear infinite;
+}
+
+.marquee-track-right {
+  animation: marqueeRight 30s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: rgba(12, 12, 14, 0.88);
+  border: 1px solid #2a2a33;
+  border-radius: 16px;
+  padding: 44px 36px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-content:hover {
+  transform: translateY(-4px) scale(1.025);
+  border-color: #f97316;
+  box-shadow: 0 18px 40px rgba(249, 115, 22, 0.2);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fb923c;
+  background-color: #16161a;
+  border: 1px solid #f97316;
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+}
+
+.hero-pitch {
+  font-size: 1.12rem;
+  color: #d6d3d1;
+  max-width: 600px;
+  margin: 0 auto 26px auto;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   High-Contrast Trust Strip (index.html)
+   ========================================================================== */
+.trust-strip {
+  background-color: #f5f5f4;
+  color: #0c0c0e;
+  border-bottom: 3px solid #f97316;
+  padding: 18px 0;
+}
+
+.trust-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.trust-dot {
+  color: #f97316;
+  margin-right: 8px;
+}
+
+/* ==========================================================================
+   Subpage Banner & Eyebrow Labels
+   ========================================================================== */
+.page-banner {
+  background-color: #16161a;
+  border-bottom: 1px solid #2a2a33;
+  padding: 40px 0;
+}
+
+.page-banner h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  margin-bottom: 0;
+  max-width: 660px;
+}
+
+.eyebrow-label {
+  display: inline-block;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Buttons (Primary, Secondary, Small, Danger)
+   ========================================================================== */
+.btn-primary,
+.btn-primary:link,
+.btn-primary:visited {
+  display: inline-block;
+  background-color: #f97316;
+  color: #0c0c0e;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 2px solid #f97316;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
+}
+
+.btn-primary:active {
+  background-color: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+  transform: scale(0.98);
+}
+
+.btn-secondary,
+.btn-secondary:link,
+.btn-secondary:visited {
+  display: inline-block;
+  background-color: transparent;
+  color: #fb923c;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 2px solid #f97316;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #f97316;
+  color: #0c0c0e;
+  text-decoration: none;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+}
+
+.btn-secondary:active {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 0.88rem;
+}
+
+.btn-primary.btn-sm:link,
+.btn-primary.btn-sm:visited,
+.btn-secondary.btn-sm:link,
+.btn-secondary.btn-sm:visited {
+  padding: 8px 13px;
+  font-size: 0.88rem;
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: #f87171;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border: 1px solid #f87171;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.btn-saved-active {
+  background-color: #f97316;
+  color: #0c0c0e;
+}
+
+/* ==========================================================================
+   Content Sections, Full-Bleed Category & Product Cards
+   ========================================================================== */
+.content-section {
+  padding: 64px 0;
+}
+
+.section-header {
+  margin-bottom: 30px;
+}
+
+.card-flex-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 24px;
+}
+
+/* Photo-backed Category Cards (index.html) */
+.category-card {
+  width: 31.5%;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px) scale(1.025);
+  border-color: #f97316;
+  background-color: #1e1e24;
+  box-shadow: 0 14px 28px rgba(249, 115, 22, 0.16);
+}
+
+.category-img {
+  display: block;
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-bottom: 1px solid #2a2a33;
+  background-color: #0c0c0e;
+}
+
+.category-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.category-num {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f97316;
+  margin-bottom: 6px;
+}
+
+.category-link-text {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 8px;
+  color: #fb923c;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+/* Full-Bleed Product Cards & Info Cards */
+.product-card,
+.info-card {
+  position: relative;
+  width: 31.5%;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card {
+  padding: 0;
+}
+
+.info-card {
+  padding: 22px;
+}
+
+.product-card:hover,
+.info-card:hover {
+  transform: translateY(-5px) scale(1.025);
+  border-color: #f97316;
+  box-shadow: 0 14px 28px rgba(249, 115, 22, 0.16);
+}
+
+.product-img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  background-color: #0c0c0e;
+  border-bottom: 1px solid #2a2a33;
+  margin-bottom: 0;
+}
+
+.product-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  background-color: rgba(12, 12, 14, 0.9);
+  color: #fb923c;
+  border: 1px solid #f97316;
+  border-radius: 999px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background-color: rgba(12, 12, 14, 0.9);
+  color: #f5f5f4;
+  border: 1px solid #2a2a33;
+  border-radius: 999px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-btn:hover {
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+.wishlist-btn.saved {
+  background-color: #f97316;
+  color: #0c0c0e;
+  border-color: #f97316;
+}
+
+.stock-text {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4ade80;
+  margin-bottom: 8px;
+}
+
+.product-specs {
+  font-size: 0.92rem;
+  color: #a8a29e;
+  margin-bottom: 16px;
+}
+
+.product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #2a2a33;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.price-tag {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fb923c;
+}
+
+/* 12th Catalog Card: Custom Part / Order Inquiry CTA */
+.custom-order-card {
+  border: 1.5px dashed rgba(249, 115, 22, 0.55);
+  background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.08), transparent 60%), #16161a;
+}
+
+.custom-order-card:hover {
+  border-style: solid;
+  border-color: #f97316;
+}
+
+.custom-order-visual {
+  height: 205px;
+  background-color: #0f0f13;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(249, 115, 22, 0.06) 0, rgba(249, 115, 22, 0.06) 1px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(90deg, rgba(249, 115, 22, 0.06) 0, rgba(249, 115, 22, 0.06) 1px, transparent 1px, transparent 28px);
+  border-bottom: 1px solid #2a2a33;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.custom-order-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid #f97316;
+  background-color: rgba(249, 115, 22, 0.12);
+  color: #fb923c;
+  font-family: "Orbitron", "Exo 2", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-order-card:hover .custom-order-icon {
+  transform: scale(1.08);
+  background-color: rgba(249, 115, 22, 0.22);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.28);
+}
+
+.custom-order-visual-label {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #a8a29e;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.custom-order-tag {
+  color: #fb923c;
+}
+
+.custom-order-meta {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a8a29e;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Editorial Alternating Band & Builder Quote (index.html)
+   ========================================================================== */
+.editorial-band {
+  background-color: #16161a;
+  border-top: 1px solid #2a2a33;
+  border-bottom: 1px solid #2a2a33;
+  padding: 68px 0;
+}
+
+.pillar-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.pillar-item {
+  width: 31%;
+  border-top: 3px solid #f97316;
+  padding-top: 18px;
+}
+
+.pillar-num {
+  display: inline-block;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f97316;
+  margin-bottom: 8px;
+}
+
+.quote-band {
+  background-color: #0c0c0e;
+  border-bottom: 1px solid #2a2a33;
+  padding: 68px 0;
+}
+
+.builder-quote {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f5f5f4;
+  max-width: 780px;
+  border-left: 4px solid #f97316;
+  padding-left: 24px;
+}
+
+.builder-cite {
+  display: block;
+  margin-top: 14px;
+  padding-left: 28px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.88rem;
+  font-style: normal;
+  color: #a8a29e;
+}
+
+/* ==========================================================================
+   Filter Toolbar & Search Bar (products.html)
+   ========================================================================== */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background-color: #0c0c0e;
+  color: #a8a29e;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border: 1px solid #2a2a33;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: #f97316;
+  color: #f5f5f4;
+}
+
+.filter-btn.active {
+  background-color: #f97316;
+  color: #0c0c0e;
+  border-color: #f97316;
+}
+
+.search-box {
+  width: 280px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 14px;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  color: #f5f5f4;
+  background-color: #0c0c0e;
+  border: 1px solid #2a2a33;
+  border-radius: 8px;
+}
+
+.search-input:focus {
+  outline: 2px solid #f97316;
+  border-color: #f97316;
+}
+
+.result-count {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  color: #a8a29e;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Comparison Table & Buying Guidelines (compare.html)
+   ========================================================================== */
+.table-wrapper {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #2a2a33;
+  border-top: 3px solid #f97316;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  margin-bottom: 34px;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #16161a;
+  text-align: left;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 15px 16px;
+  border: 1px solid #24242c;
+  font-size: 0.94rem;
+  vertical-align: middle;
+}
+
+.spec-table thead th {
+  background-color: #0c0c0e;
+  color: #fb923c;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.table-group-header {
+  text-align: center;
+  background-color: #121216;
+  color: #f5f5f4;
+}
+
+.row-category {
+  background-color: #121216;
+  color: #fb923c;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-weight: 700;
+  text-align: center;
+  border-left: 3px solid #f97316;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+}
+
+.spec-table tbody tr:nth-child(even) {
+  background-color: #1c1c22;
+}
+
+.spec-table tbody tr:hover {
+  background-color: #25201e;
+}
+
+.table-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-thumb {
+  width: 54px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #2a2a33;
+  background-color: #0c0c0e;
+  flex-shrink: 0;
+}
+
+.table-product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.table-product-link,
+.table-product-link:link,
+.table-product-link:visited {
+  color: #f5f5f4;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #f97316;
+  text-underline-offset: 4px;
+}
+
+.table-product-link:hover,
+.table-product-link:active {
+  color: #fb923c;
+}
+
+.tier-chip {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #0c0c0e;
+  color: #a8a29e;
+  border: 1px solid #2a2a33;
+}
+
+.tier-chip-top {
+  color: #fb923c;
+  border-color: #f97316;
+  background-color: rgba(249, 115, 22, 0.14);
+}
+
+.perf-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #0c0c0e;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 7px;
+  border: 1px solid #2a2a33;
+}
+
+.perf-fill {
+  display: block;
+  height: 100%;
+  background-color: #f97316;
+  border-radius: 999px;
+}
+
+.perf-fill-95 {
+  width: 95%;
+}
+
+.perf-fill-92 {
+  width: 92%;
+}
+
+.perf-fill-55 {
+  width: 55%;
+}
+
+.perf-fill-32 {
+  width: 32%;
+}
+
+.perf-fill-14 {
+  width: 14%;
+}
+
+.power-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.power-low {
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.power-mid {
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.power-high {
+  color: #fb923c;
+  background-color: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.table-price {
+  font-family: "Azeret Mono", Consolas, monospace;
+  color: #fb923c;
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+.guidelines-box {
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-top: 3px solid #f97316;
+  border-radius: 12px;
+  padding: 26px 30px;
+}
+
+.guidelines-list {
+  margin-left: 22px;
+  margin-top: 14px;
+  color: #d6d3d1;
+}
+
+.guidelines-list li {
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Forms, Inputs, Checkboxes & Contact Split Layout
+   ========================================================================== */
+.form-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-top: 3px solid #f97316;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.form-group-half {
+  width: 48%;
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #f5f5f4;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  color: #f5f5f4;
+  background-color: #0c0c0e;
+  border: 1px solid #2a2a33;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.choice-input:focus {
+  outline: 2px solid #f97316;
+  border-color: #f97316;
+}
+
+.choice-group {
+  background-color: #0c0c0e;
+  border: 1px solid #2a2a33;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.choice-item {
+  display: inline-block;
+  margin-right: 20px;
+  margin-bottom: 6px;
+}
+
+.choice-label {
+  color: #d6d3d1;
+  font-size: 0.95rem;
+  margin-left: 6px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.btn-submit {
+  background-color: #f97316;
+  color: #0c0c0e;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border: 2px solid #f97316;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
+}
+
+.btn-reset {
+  background-color: transparent;
+  color: #a8a29e;
+  font-family: "Exo 2", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 22px;
+  border: 2px solid #2a2a33;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  border-color: #f97316;
+  color: #f5f5f4;
+}
+
+/* Split Layout for Contact & About (contact.html) */
+.contact-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.contact-info-col {
+  width: 44%;
+}
+
+.contact-form-col {
+  width: 52%;
+}
+
+.contact-form-col .form-card {
+  max-width: 100%;
+  margin: 0;
+}
+
+.contact-block {
+  border-top: 2px solid #2a2a33;
+  padding-top: 18px;
+  margin-top: 22px;
+}
+
+.contact-block h3 {
+  color: #fb923c;
+}
+
+/* ==========================================================================
+   Product Details Page (product-details.html)
+   ========================================================================== */
+.breadcrumb-bar {
+  margin-bottom: 22px;
+}
+
+.details-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 36px;
+}
+
+.details-image-box {
+  width: 44%;
+}
+
+.details-image-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #2a2a33;
+}
+
+.details-info-box {
+  width: 52%;
+}
+
+.detail-badge-inline {
+  display: inline-block;
+  background-color: #0c0c0e;
+  color: #fb923c;
+  border: 1px solid #f97316;
+  border-radius: 999px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  margin-bottom: 12px;
+}
+
+.details-price {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fb923c;
+  margin-bottom: 8px;
+}
+
+.qty-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.qty-input {
+  width: 80px;
+  padding: 9px 10px;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 1rem;
+  color: #f5f5f4;
+  background-color: #0c0c0e;
+  border: 1px solid #2a2a33;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Shopping Cart & Checkout (cart.html)
+   ========================================================================== */
+.empty-cart-box {
+  width: 100%;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.cart-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-thumb {
+  width: 68px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #2a2a33;
+  object-fit: cover;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  background-color: #0c0c0e;
+  color: #f5f5f4;
+  border: 1px solid #f97316;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background-color: #f97316;
+  color: #0c0c0e;
+}
+
+.qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-weight: 700;
+}
+
+.cart-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.cart-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.cart-summary-box {
+  width: 44%;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-top: 3px solid #f97316;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.cart-checkout-box {
+  width: 52%;
+  background-color: #16161a;
+  border: 1px solid #2a2a33;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.promo-row {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a33;
+  color: #d6d3d1;
+}
+
+.summary-total {
+  font-family: "Azeret Mono", Consolas, monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fb923c;
+  border-bottom: none;
+}
+
+.status-message {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.status-error {
+  color: #f87171;
+}
+
+.status-success {
+  color: #4ade80;
+}
+
+.order-confirmed-box {
+  background-color: #141c17;
+  border: 2px solid #4ade80;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: none;
+}
+
+/* ==========================================================================
+   Toast Feedback Banner
+   ========================================================================== */
+.toast-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1500;
+  background-color: #f97316;
+  color: #0c0c0e;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  display: none;
+}
+
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.site-footer {
+  background-color: #08080a;
+  border-top: 1px solid #2a2a33;
+  padding: 32px 0;
+  margin-top: 20px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: #a8a29e;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Responsive Media Queries (Tablet & Mobile <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    position: static;
+  }
+
+  body {
+    padding-top: 0;
+  }
+
+  h1 {
+    font-size: 2.15rem;
+  }
+
+  .header-inner {
+    justify-content: center;
+  }
+
+  .nav-list {
+    justify-content: center;
+  }
+
+  .hero-content {
+    padding: 30px 20px;
+  }
+
+  .builder-quote {
+    font-size: 1.35rem;
+  }
+
+  .product-card,
+  .info-card,
+  .category-card,
+  .pillar-item,
+  .contact-info-col,
+  .contact-form-col,
+  .form-group-half,
+  .details-image-box,
+  .details-info-box,
+  .cart-summary-box,
+  .cart-checkout-box,
+  .search-box {
+    width: 100%;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}

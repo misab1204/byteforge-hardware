@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order &amp; Inquiry | ByteForge Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="images/byteforge-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed top header shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/byteforge-logo.svg" alt="ByteForge Hardware Logo" class="brand-logo-img">
+        <span class="brand-wordmark">
+          <span class="brand-top">BYTE<span class="brand-accent">FORGE</span></span>
+          <span class="brand-sub">HARDWARE</span>
+        </span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="compare.html" class="nav-link">Compare</a></li>
+          <li><a href="order.html" class="nav-link active">Order Inquiry</a></li>
+          <li><a href="contact.html" class="nav-link">Contact &amp; About</a></li>
+          <li><a href="cart.html" class="nav-link nav-cart-pill">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page intro <section> -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow-label">BUILD DESK // PART RESERVATION</span>
+        <h1>Order &amp; Custom PC Part Inquiry</h1>
+        <p>Reserve in-stock hardware or submit a custom part compatibility request to our build desk.</p>
+      </div>
+    </section>
+
+    <!-- Order Form <section> -->
+    <section class="content-section">
+      <div class="container">
+        <div class="form-card">
+          <h2>Component Reservation Form</h2>
+          <p>All fields marked with * are required. Click any input to see the CSS <strong>:focus</strong> highlight.</p>
+
+          <form onsubmit="return validateOrderForm()">
+            <div class="form-row">
+              <div class="form-group-half">
+                <label for="full-name" class="form-label">Full Name *</label>
+                <input type="text" id="full-name" name="full_name" class="form-control" placeholder="e.g., Alex Mercer">
+              </div>
+
+              <div class="form-group-half">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="alex@example.com">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group-half">
+                <label for="order-pin" class="form-label">Account PIN / Order Code</label>
+                <input type="password" id="order-pin" name="order_pin" class="form-control" placeholder="4-8 digit security code">
+              </div>
+
+              <div class="form-group-half">
+                <label for="quantity" class="form-label">Quantity (1&#8211;10)</label>
+                <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="10" value="1">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group-half">
+                <label for="delivery-date" class="form-label">Preferred Delivery Date</label>
+                <input type="date" id="delivery-date" name="delivery_date" class="form-control">
+              </div>
+
+              <div class="form-group-half">
+                <label for="component-select" class="form-label">Primary Component</label>
+                <select id="component-select" name="component" class="form-control">
+                  <option value="gpu">Graphics Card</option>
+                  <option value="nvme">NVMe SSD</option>
+                  <option value="hdd">Internal HDD</option>
+                  <option value="ddr5">DDR5 RAM</option>
+                  <option value="laptop-part">Laptop Battery / Part</option>
+                  <option value="mouse">Gaming Mouse</option>
+                  <option value="webcam">Webcam</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Radio button group sharing the same name="delivery_method" -->
+            <div class="form-group">
+              <span class="form-label">Delivery Method</span>
+              <div class="choice-group">
+                <div class="choice-item">
+                  <input type="radio" id="delivery-pickup" name="delivery_method" value="store_pickup" class="choice-input" checked>
+                  <label for="delivery-pickup" class="choice-label">Store Pickup (Free &#8211; Same Day)</label>
+                </div>
+                <div class="choice-item">
+                  <input type="radio" id="delivery-courier" name="delivery_method" value="express_courier" class="choice-input">
+                  <label for="delivery-courier" class="choice-label">Express Courier (Next Business Day)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkbox options for optional technician services -->
+            <div class="form-group">
+              <span class="form-label">Add-On Services</span>
+              <div class="choice-group">
+                <div class="choice-item">
+                  <input type="checkbox" id="addon-paste" name="addons" value="thermal_paste" class="choice-input">
+                  <label for="addon-paste" class="choice-label">Thermal Paste Application</label>
+                </div>
+                <div class="choice-item">
+                  <input type="checkbox" id="addon-warranty" name="addons" value="extended_warranty" class="choice-input">
+                  <label for="addon-warranty" class="choice-label">Extended 2-Year Warranty</label>
+                </div>
+                <div class="choice-item">
+                  <input type="checkbox" id="addon-guide" name="addons" value="install_guide" class="choice-input">
+                  <label for="addon-guide" class="choice-label">Express Installation Guide</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="compat-notes" class="form-label">Special Compatibility Notes</label>
+              <textarea id="compat-notes" name="compatibility_notes" class="form-control" rows="4" placeholder="List your motherboard model, laptop part number, PSU wattage, or case clearance details..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <input type="submit" value="Submit Hardware Order" class="btn-submit">
+              <input type="reset" value="Clear Form" class="btn-reset">
+            </div>
+            <p id="order-status" class="status-message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 ByteForge Hardware. HTML5, CSS3 &amp; JavaScript Storefront.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="compare.html">Compare Specs</a></li>
+        <li><a href="cart.html">Shopping Cart</a></li>
+        <li><a href="order.html">Order Inquiry</a></li>
+        <li><a href="contact.html">Contact &amp; About</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast-banner" class="toast-banner"></div>
+  <script src="script.js"></script>
+</body>
+</html>

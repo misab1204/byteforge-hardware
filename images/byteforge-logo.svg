@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ByteForge Hardware Logo">
+  <!-- Matte Obsidian Background -->
+  <rect width="512" height="512" fill="#0c0c0e" />
+
+  <!-- Titanium-White Chamfered "B" with CNC Heatsink-Fin Notches -->
+  <g id="letter-b">
+    <path fill="#f5f5f4" fill-rule="evenodd" d="
+      M 106 148
+      L 232 148
+      L 258 174
+      L 258 232
+      L 234 256
+      L 258 280
+      L 258 338
+      L 232 364
+      L 106 364
+      L 106 318 L 146 318 L 146 310 L 106 310
+      L 106 300 L 146 300 L 146 292 L 106 292
+      L 106 220 L 146 220 L 146 212 L 106 212
+      L 106 202 L 146 202 L 146 194 L 106 194
+      Z
+
+      M 152 182
+      L 198 182
+      L 212 196
+      L 212 220
+      L 198 234
+      L 152 234
+      Z
+
+      M 152 278
+      L 198 278
+      L 212 292
+      L 212 316
+      L 198 330
+      L 152 330
+      Z
+    " />
+  </g>
+
+  <!-- Molten-Copper Interlocked "F" with Heatsink Cuts & 45-deg PCB Trace -->
+  <g id="letter-f">
+    <path fill="#f97316" fill-rule="evenodd" d="
+      M 246 148
+      L 404 148
+      L 366 186
+      L 314 186
+      L 314 194 L 280 194 L 280 202 L 314 202
+      L 314 212 L 280 212 L 280 220 L 314 220
+      L 314 244
+      L 354 244
+      L 354 274
+      L 342 286
+      L 314 286
+      L 314 344
+      L 294 364
+      L 246 364
+      L 272 338
+      L 272 280
+      L 248 256
+      L 272 232
+      L 272 174
+      Z
+    " />
+
+    <!-- 45-Degree PCB Trace & Single Hollow Solder-Via Ring -->
+    <line x1="346" y1="276" x2="390" y2="232" stroke="#f97316" stroke-width="11" stroke-linecap="round" />
+    <circle cx="390" cy="232" r="17" fill="#0c0c0e" stroke="#f97316" stroke-width="10" />
+  </g>
+</svg>

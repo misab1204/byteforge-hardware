@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Specs | ByteForge Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="images/byteforge-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed top header shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/byteforge-logo.svg" alt="ByteForge Hardware Logo" class="brand-logo-img">
+        <span class="brand-wordmark">
+          <span class="brand-top">BYTE<span class="brand-accent">FORGE</span></span>
+          <span class="brand-sub">HARDWARE</span>
+        </span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="compare.html" class="nav-link active">Compare</a></li>
+          <li><a href="order.html" class="nav-link">Order Inquiry</a></li>
+          <li><a href="contact.html" class="nav-link">Contact &amp; About</a></li>
+          <li><a href="cart.html" class="nav-link nav-cart-pill">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page intro <section> -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow-label">BENCHMARKS // SIDE-BY-SIDE MATRIX</span>
+        <h1>Hardware Specs &amp; Storage Comparison</h1>
+        <p>Side-by-side benchmarks comparing NVMe SSD, SATA SSD, Mechanical HDD, and GPU performance tiers.</p>
+      </div>
+    </section>
+
+    <!-- Comparison Table <section> -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Storage &amp; Graphics Tier Matrix</h2>
+          <p>Review speed, capacity, power draw, and ideal workload before placing your parts order.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="spec-table">
+            <thead>
+              <!-- VIVA NOTE: rowspan="2" stretches a header cell vertically across 2 header rows.
+                   colspan="2" and colspan="3" merge header cells horizontally across sub-columns. -->
+              <tr>
+                <th rowspan="2">Category</th>
+                <th rowspan="2">Hardware Tier</th>
+                <th colspan="2" class="table-group-header">Throughput &amp; Capacity</th>
+                <th colspan="3" class="table-group-header">Power, Usage &amp; Price</th>
+              </tr>
+              <tr>
+                <th>Read / Write Speed</th>
+                <th>Capacity</th>
+                <th>Power Draw</th>
+                <th>Best Use Case</th>
+                <th>Price Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- VIVA NOTE: rowspan="3" groups all three Storage Drive rows under one vertical category cell. -->
+              <tr>
+                <td rowspan="3" class="row-category">Storage Drives</td>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="images/nvme-ssd.jpg" alt="NVMe Gen4 SSD" class="table-thumb">
+                    <div class="table-product-meta">
+                      <a href="product-details.html" class="table-product-link" onclick="viewProduct(4); return false;">NVMe Gen4 SSD</a>
+                      <span class="tier-chip tier-chip-top">Top Speed</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  7,400 / 6,800 MB/s
+                  <div class="perf-bar"><span class="perf-fill perf-fill-95"></span></div>
+                </td>
+                <td>1 TB &#8211; 4 TB</td>
+                <td><span class="power-pill power-low">4W &#8211; 7W</span></td>
+                <td>OS Boot Drive, 4K Video Editing, Modern AAA Gaming</td>
+                <td class="table-price">$89 &#8211; $279</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="images/sata-ssd.png" alt="SATA III SSD" class="table-thumb">
+                    <div class="table-product-meta">
+                      <a href="product-details.html" class="table-product-link" onclick="viewProduct(10); return false;">SATA III SSD</a>
+                      <span class="tier-chip">Value SSD</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  550 / 520 MB/s
+                  <div class="perf-bar"><span class="perf-fill perf-fill-32"></span></div>
+                </td>
+                <td>500 GB &#8211; 4 TB</td>
+                <td><span class="power-pill power-low">2W &#8211; 4W</span></td>
+                <td>Legacy Laptop Upgrades, Secondary Game Library</td>
+                <td class="table-price">$45 &#8211; $219</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="images/internal-hdd.jpg" alt="Mechanical HDD 7200 RPM" class="table-thumb">
+                    <div class="table-product-meta">
+                      <a href="product-details.html" class="table-product-link" onclick="viewProduct(5); return false;">Mechanical HDD (7200 RPM)</a>
+                      <span class="tier-chip">Bulk Archive</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  180 / 160 MB/s
+                  <div class="perf-bar"><span class="perf-fill perf-fill-14"></span></div>
+                </td>
+                <td>2 TB &#8211; 16 TB</td>
+                <td><span class="power-pill power-low">6W &#8211; 9W</span></td>
+                <td>Bulk Backups, Cold Media Archives, Home NAS</td>
+                <td class="table-price">$59 &#8211; $249</td>
+              </tr>
+              <!-- VIVA NOTE: rowspan="2" groups both GPU tiers under Graphics Cards. -->
+              <tr>
+                <td rowspan="2" class="row-category">Graphics Cards</td>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="images/rtx-4070-super.jpg" alt="RTX 4070 Super 12GB" class="table-thumb">
+                    <div class="table-product-meta">
+                      <a href="product-details.html" class="table-product-link" onclick="viewProduct(1); return false;">RTX 4070 Super (12GB)</a>
+                      <span class="tier-chip tier-chip-top">1440p Pro</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  504 GB/s Bandwidth
+                  <div class="perf-bar"><span class="perf-fill perf-fill-92"></span></div>
+                </td>
+                <td>12 GB GDDR6X</td>
+                <td><span class="power-pill power-high">220W TDP</span></td>
+                <td>1440p High-Refresh Gaming &amp; 3D Rendering</td>
+                <td class="table-price">$599</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="table-product-cell">
+                    <img src="images/rtx-4060.jpg" alt="RTX 4060 8GB" class="table-thumb">
+                    <div class="table-product-meta">
+                      <a href="product-details.html" class="table-product-link" onclick="viewProduct(11); return false;">RTX 4060 (8GB)</a>
+                      <span class="tier-chip">1080p SFF</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  272 GB/s Bandwidth
+                  <div class="perf-bar"><span class="perf-fill perf-fill-55"></span></div>
+                </td>
+                <td>8 GB GDDR6</td>
+                <td><span class="power-pill power-mid">115W TDP</span></td>
+                <td>1080p Esports &amp; Compact SFF Builds</td>
+                <td class="table-price">$299</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Buying Guidelines <section> block using an ordered list (<ol>) -->
+        <div class="guidelines-box">
+          <h2>Hardware Buying Guidelines</h2>
+          <p>Follow these five steps to avoid bottlenecking or form-factor mismatches:</p>
+          <ol class="guidelines-list">
+            <li><strong>Check Your Motherboard Slots:</strong> Verify whether your board supports M.2 PCIe Gen4 NVMe or only SATA III 2.5-inch bays before selecting storage.</li>
+            <li><strong>Match Power Supply Wattage:</strong> Ensure your PSU has at least 650W and an available 8-pin or 12VHPWR connector for mid-to-high tier GPUs.</li>
+            <li><strong>Verify Laptop Battery Part Numbers:</strong> Match the exact voltage (e.g., 11.55V) and OEM model code printed on your existing battery pack.</li>
+            <li><strong>Pair DDR5 Speeds Properly:</strong> Always install matched dual-channel RAM kits (2x16GB) in slots A2 and B2 for stable 6000 MT/s operation.</li>
+            <li><strong>Keep Bulk Data Separate:</strong> Install your OS and active apps on an NVMe SSD while archiving large media files on a 7,200 RPM internal HDD.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 ByteForge Hardware. HTML5, CSS3 &amp; JavaScript Storefront.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="compare.html">Compare Specs</a></li>
+        <li><a href="cart.html">Shopping Cart</a></li>
+        <li><a href="order.html">Order Inquiry</a></li>
+        <li><a href="contact.html">Contact &amp; About</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast-banner" class="toast-banner"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+course-materials/
+*.zip
+*.pptx
+GEMINI.md
+learned-concepts.md
+progress.json
+.vercel/
+.DS_Store
+Thumbs.db

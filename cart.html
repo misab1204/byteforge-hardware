@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | ByteForge Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="images/byteforge-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed top header shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/byteforge-logo.svg" alt="ByteForge Hardware Logo" class="brand-logo-img">
+        <span class="brand-wordmark">
+          <span class="brand-top">BYTE<span class="brand-accent">FORGE</span></span>
+          <span class="brand-sub">HARDWARE</span>
+        </span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="compare.html" class="nav-link">Compare</a></li>
+          <li><a href="order.html" class="nav-link">Order Inquiry</a></li>
+          <li><a href="contact.html" class="nav-link">Contact &amp; About</a></li>
+          <li><a href="cart.html" class="nav-link nav-cart-pill active">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow-label">CART // PROMO &amp; CHECKOUT</span>
+        <h1>Your Shopping Cart</h1>
+        <p>Adjust quantities, apply promo codes, review your total price, and complete checkout.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <!-- Shown after a successful checkout -->
+        <div id="order-confirmed-box" class="order-confirmed-box"></div>
+
+        <!-- Shown when the cart is empty -->
+        <div id="empty-cart-box" class="empty-cart-box">
+          <h2>Your Cart Is Currently Empty</h2>
+          <p>Browse our PC components, storage drives, and peripherals to start building your order.</p>
+          <a href="products.html" class="btn-primary">Browse Products &#8594;</a>
+        </div>
+
+        <!-- Shown when the cart contains 1 or more products -->
+        <div id="cart-content" style="display: none;">
+          <div class="table-wrapper">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Unit Price</th>
+                  <th>Quantity</th>
+                  <th>Subtotal</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="cart-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="cart-actions-bar">
+            <a href="products.html" class="btn-secondary btn-sm">&#8592; Continue Shopping</a>
+            <button type="button" class="btn-danger" onclick="clearCart()">Clear Entire Cart</button>
+          </div>
+
+          <!-- Two-column Flexbox layout: Order Summary + Checkout Form -->
+          <div class="cart-summary-grid">
+            <div class="cart-summary-box">
+              <h2>Order Summary</h2>
+              <p>Have a promotional code? Enter <strong>BYTE20</strong> for 20% off.</p>
+
+              <div class="promo-row">
+                <input type="text" id="promo-input" class="form-control" placeholder="Enter promo code (BYTE20)">
+                <button type="button" class="btn-secondary btn-sm" onclick="applyPromoCode()">Apply</button>
+              </div>
+              <p id="promo-message" class="status-message"></p>
+
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Promo Discount</span>
+                <span id="cart-discount">-$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span>Free Express Delivery</span>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total Price</span>
+                <span id="cart-total">$0.00</span>
+              </div>
+            </div>
+
+            <div class="cart-checkout-box">
+              <h2>Checkout Details</h2>
+              <p>Complete your delivery details below to place your order.</p>
+
+              <form onsubmit="return validateCheckout()">
+                <div class="form-group">
+                  <label for="checkout-name" class="form-label">Full Name *</label>
+                  <input type="text" id="checkout-name" class="form-control" placeholder="e.g., Sara Al Mansoori">
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-email" class="form-label">Email Address *</label>
+                  <input type="email" id="checkout-email" class="form-control" placeholder="sara@example.com">
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-address" class="form-label">Shipping Address *</label>
+                  <textarea id="checkout-address" class="form-control" rows="3" placeholder="Building, Street, City, UAE"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Payment Method *</span>
+                  <div class="choice-group">
+                    <div class="choice-item">
+                      <input type="radio" id="pay-card" name="payment_method" value="Credit / Debit Card" class="choice-input" checked>
+                      <label for="pay-card" class="choice-label">Credit / Debit Card</label>
+                    </div>
+                    <div class="choice-item">
+                      <input type="radio" id="pay-cod" name="payment_method" value="Cash on Delivery" class="choice-input">
+                      <label for="pay-cod" class="choice-label">Cash on Delivery</label>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Checkout &amp; Place Order</button>
+                <p id="checkout-message" class="status-message"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 ByteForge Hardware. HTML5, CSS3 &amp; JavaScript Storefront.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="compare.html">Compare Specs</a></li>
+        <li><a href="cart.html">Shopping Cart</a></li>
+        <li><a href="order.html">Order Inquiry</a></li>
+        <li><a href="contact.html">Contact &amp; About</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast-banner" class="toast-banner"></div>
+  <script src="script.js"></script>
+</body>
+</html>

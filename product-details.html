@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | ByteForge Hardware</title>
+  <link rel="icon" type="image/svg+xml" href="images/byteforge-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fixed top header shared across all pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/byteforge-logo.svg" alt="ByteForge Hardware Logo" class="brand-logo-img">
+        <span class="brand-wordmark">
+          <span class="brand-top">BYTE<span class="brand-accent">FORGE</span></span>
+          <span class="brand-sub">HARDWARE</span>
+        </span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link active">Products</a></li>
+          <li><a href="compare.html" class="nav-link">Compare</a></li>
+          <li><a href="order.html" class="nav-link">Order Inquiry</a></li>
+          <li><a href="contact.html" class="nav-link">Contact &amp; About</a></li>
+          <li><a href="cart.html" class="nav-link nav-cart-pill">Cart (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow-label">SPEC SHEET // VERIFIED HARDWARE</span>
+        <h1>Hardware Product Details</h1>
+        <p>Inspect full technical specifications, live stock availability, and add parts directly to your cart.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="breadcrumb-bar">
+          <a href="products.html" class="btn-secondary btn-sm">&#8592; Back to Catalog</a>
+        </div>
+
+        <!-- Two-column Flexbox layout: product image on left, details & actions on right -->
+        <div class="details-layout">
+          <div class="details-image-box">
+            <img id="detail-image" src="images/byteforge-logo.jpg" alt="Product Preview">
+          </div>
+
+          <div class="details-info-box">
+            <span id="detail-badge" class="detail-badge-inline">Component</span>
+            <h2 id="detail-name">Loading Product...</h2>
+            <p id="detail-price" class="details-price">$0.00</p>
+            <p id="detail-stock" class="stock-text">Checking availability...</p>
+            <p id="detail-description">Product description loads automatically via JavaScript.</p>
+
+            <div class="qty-row">
+              <label for="detail-qty" class="form-label">Quantity:</label>
+              <input type="number" id="detail-qty" class="qty-input" value="1" min="1" max="10">
+              <button type="button" id="detail-add-btn" class="btn-primary">Add to Cart</button>
+              <button type="button" id="detail-wishlist-btn" class="btn-secondary">Save to Wishlist</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Specifications Table -->
+        <div class="section-header">
+          <h2>Technical Specifications</h2>
+          <p>Verified factory specifications and warranty coverage for this component.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="detail-specs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 ByteForge Hardware. HTML5, CSS3 &amp; JavaScript Storefront.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="compare.html">Compare Specs</a></li>
+        <li><a href="cart.html">Shopping Cart</a></li>
+        <li><a href="order.html">Order Inquiry</a></li>
+        <li><a href="contact.html">Contact &amp; About</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast-banner" class="toast-banner"></div>
+  <script src="script.js"></script>
+</body>
+</html>
